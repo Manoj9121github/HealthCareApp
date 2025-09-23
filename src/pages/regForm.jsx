@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom"; // ✅ use Link for SPA routes
 import axios from "axios";
 
 export default function RegistrationForm() {
@@ -23,12 +24,12 @@ export default function RegistrationForm() {
 
     setLoading(true);
     try {
+      // ✅ Ensure VITE_API_URL points to deployed backend
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/register`, {
-  name: formData.name,
-  email: formData.email,
-  password: formData.password
-});
-
+        name: formData.name,
+        email: formData.email,
+        password: formData.password
+      });
 
       alert("Registration successful! Welcome " + res.data.user.name);
       setFormData({ name: "", email: "", password: "", confirmPassword: "" });
@@ -42,7 +43,7 @@ export default function RegistrationForm() {
     <div className="flex justify-center items-center py-10">
       <form
         onSubmit={handleSubmit}
-        className=" shadow-lg rounded-lg p-6 w-full max-w-md"
+        className="shadow-lg rounded-lg p-6 w-full max-w-md"
       >
         <h2 className="text-2xl font-bold text-center text-blue-700 mb-4">
           Create an Account
@@ -112,9 +113,9 @@ export default function RegistrationForm() {
 
         <p className="text-center text-gray-600 mt-4">
           Already have an account?{" "}
-          <a href="/login" className="text-blue-600 hover:underline">
+          <Link to="/login" className="text-blue-600 hover:underline">
             Login
-          </a>
+          </Link>
         </p>
       </form>
     </div>
