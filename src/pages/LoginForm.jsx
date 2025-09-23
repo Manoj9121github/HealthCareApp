@@ -1,42 +1,44 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 export default function LoginForm() {
   const [formData, setFormData] = useState({
     email: "",
-    password: ""
+    password: "",
   });
   const [loading, setLoading] = useState(false);
-  
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
-  setLoading(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
 
-  try {
-    const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, formData);
+    try {
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/login`,
+        formData
+      );
 
-    alert("Login successful! Welcome " + res.data.user.name);
+      alert("Login successful! Welcome " + res.data.user.name);
 
-    // Store user info in localStorage
-    localStorage.setItem("user", JSON.stringify(res.data.user));
+      // Store user info in localStorage
+      localStorage.setItem("user", JSON.stringify(res.data.user));
 
-    // Redirect to dashboard or home
-    window.location.href = "/";
+      // Redirect to dashboard or home
+      window.location.href = "/";
 
-    // Reset form
-    setFormData({ email: "", password: "" });
-  } catch (err) {
-    alert("Error: " + (err.response?.data?.error || err.message));
-  }
+      // Reset form
+      setFormData({ email: "", password: "" });
+    } catch (err) {
+      alert("Error: " + (err.response?.data?.error || err.message));
+    }
 
-  setLoading(false);
-};
-
+    setLoading(false);
+  };
 
   return (
     <div className="flex justify-center items-center py-10">
@@ -49,7 +51,9 @@ export default function LoginForm() {
         </h2>
 
         <div className="mb-4">
-          <label className="block text-blue-700 font-semibold mb-1">Email</label>
+          <label className="block text-blue-700 font-semibold mb-1">
+            Email
+          </label>
           <input
             type="email"
             name="email"
@@ -62,7 +66,9 @@ export default function LoginForm() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-blue-700 font-semibold mb-1">Password</label>
+          <label className="block text-blue-700 font-semibold mb-1">
+            Password
+          </label>
           <input
             type="password"
             name="password"
@@ -77,19 +83,14 @@ export default function LoginForm() {
         <button
           type="submit"
           className={`w-full text-white py-2 rounded shadow-md transition ${
-            loading ? "bg-blue-300 cursor-not-allowed" : "bg-blue-500 hover:bg-blue-600"
+            loading
+              ? "bg-blue-300 cursor-not-allowed"
+              : "bg-blue-500 hover:bg-blue-600"
           }`}
           disabled={loading}
         >
           {loading ? "Logging in..." : "Login"}
         </button>
-
-        <p className="text-center text-gray-600 mt-4">
-          Not registered yet?{" "}
-          <a href="/register" className="text-blue-600 hover:underline">
-            Create an account
-          </a>
-        </p>
       </form>
     </div>
   );
