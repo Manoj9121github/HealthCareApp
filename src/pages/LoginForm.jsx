@@ -18,7 +18,8 @@ export default function LoginForm() {
   setLoading(true);
 
   try {
-    const res = await axios.post("http://localhost:5000/login", formData); // correct state
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, formData);
+
     alert("Login successful! Welcome " + res.data.user.name);
 
     // Store user info in localStorage

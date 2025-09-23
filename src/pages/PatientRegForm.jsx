@@ -24,7 +24,7 @@ export default function PatientRegForm() {
     // Optional: combine date & time into a single datetime if your backend expects it
     // const datetime = `${formData.appointment_date}T${formData.appointment_time}`;
 
-    axios.post("http://localhost:5000/patients", formData)
+    axios.post(`${import.meta.env.VITE_API_URL}/patients`, formData)
       .then(res => {
         alert("Patient registered!");
         setFormData({

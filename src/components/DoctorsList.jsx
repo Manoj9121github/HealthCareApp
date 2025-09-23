@@ -30,10 +30,11 @@ export default function DoctorsList() {
   };
 
   useEffect(() => {
-    axios.get("http://localhost:5000/doctors")
-      .then(res => setDoctors(res.data))
-      .catch(err => console.error(err));
-  }, []);
+  axios.get(`${import.meta.env.VITE_API_URL}/doctors`)
+    .then(res => setDoctors(res.data))
+    .catch(err => console.error(err));
+}, []);
+
 
   return (
     <div className="p-6">

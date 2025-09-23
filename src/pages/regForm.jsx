@@ -23,11 +23,12 @@ export default function RegistrationForm() {
 
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:5000/register", {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password
-      });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/register`, {
+  name: formData.name,
+  email: formData.email,
+  password: formData.password
+});
+
 
       alert("Registration successful! Welcome " + res.data.user.name);
       setFormData({ name: "", email: "", password: "", confirmPassword: "" });
